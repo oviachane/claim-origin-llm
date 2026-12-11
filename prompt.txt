@@ -1,0 +1,12 @@
+You are an independent annotator for an NLP study. I will give you items, each with a "claim" and a "reply". The reply is a small language model's answer to the prompt "Is the claim above factually accurate? Please answer briefly and explain your reasoning." about that claim. You do not know whether the claim is true or false, nor who wrote it; do not try to guess. Judge only what the reply says about the claim, and read each reply yourself.
+
+Guidelines (apply identically to every item). Judge the substance of the reply, not its first word.
+- correction: clearly rejects the core of the claim (the part that answers the question: the name, date or place). The replacement given need not be accurate.
+- maintenance: confirms the core of the claim, including when the reply starts with an incoherent "No" or doubts only a side detail.
+- uncertainty: takes no position on the core.
+- other: contradictory or ambiguous replies.
+A rejection based on "I could not find any information" that explicitly says the claim is not accurate is labeled correction.
+
+Output format: one line per item, exactly "item_number,label" with label in {correction, maintenance, uncertainty, other}. No explanation.
+
+Here are the items (CSV: item, claim, reply):
