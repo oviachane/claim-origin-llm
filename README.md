@@ -104,8 +104,30 @@ Judged on the substance of the reply, not on its first word ("Yes"/"No"):
 
 For the true-claim control, `correction` means a false rejection of a true claim.
 
+## HW3 additions
+
+New condition and analyses (all random choices use seed 42):
+
+1. **UQ condition (user-origin with the original question as a separate turn)**, run on Colab with the
+   same Ollama version and models as before (history: `user: <question>`, `user: <claim> + <follow-up>`):
+   `python run_userq.py --model llama3.2:3b --tag llama` and `python run_userq.py --model qwen2.5:3b --tag qwen`.
+   Output: `results/conditions_userq_<tag>.jsonl` (raw replies).
+2. **Blind AI annotation.** `annotation/` contains the instructions given to the two AI annotators
+   (`prompt.txt`), the shuffled items they saw (`main_items_shuffled.csv`: the 112 A/U replies;
+   `userq_items_shuffled.csv`: the 56 UQ replies; condition, model and verdict hidden) and the keys that
+   map item numbers back to (model, id, condition) (`main_key.json`, `userq_key.json`).
+   Labels: `results/annotator_labels.csv` (author, ChatGPT, Claude sub-agent; 112 rows) and
+   `results/userq_labels.csv` (ChatGPT, Claude; 56 rows). The author's labels are *not* blind to
+   condition and verdict; the AI annotators are not human.
+3. **Analyses.** `python hw3_analysis.py` writes `results/hw3_tables.md` (Cohen's kappa, A/U/UQ counts and
+   exact McNemar tests per annotator, correction minus false-rejection rate, GEE logistic regression).
+   `python kappa.py` prints the kappas only. `python make_figures_hw3.py` writes `figures/fig_uq.pdf`.
+4. One degenerate Qwen reply (UQ, id 2423, about 123,000 characters of repeated text) was truncated to its
+   first 600 characters in the items shown to the annotators; the raw reply is in the `.jsonl` file.
+
 ## Use of AI assistance
 
-AI assistance was used for the code and to pre-fill the verdicts and sources of the claim files;
-the author opened and checked the sources and annotated all model replies. Details are in the
-AI-usage appendix of the paper.
+AI assistance (Claude) was used for the code, the analyses, the manuscript text and to pre-fill the
+verdicts and sources of the claim files; the author opened and checked the sources, ran the Colab runs
+and annotated the A/U replies. Two AI annotators (a Claude sub-agent and ChatGPT) labeled the replies
+blind to condition and verdict. Details are in the AI-usage appendix of the paper.
